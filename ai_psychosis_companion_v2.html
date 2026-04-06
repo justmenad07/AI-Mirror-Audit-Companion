@@ -1,0 +1,310 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FAF5EC;--cream2:#F3EBD8;--cream3:#EADDBf;
+  --gold:#B8843A;--gold-light:#D4A55A;--gold-pale:#F5E4C3;
+  --ink:#2C1F0E;--ink2:#4A3520;--ink3:#7A6048;
+  --coral:#C85A3A;--coral-bg:#FAF0EC;--coral-mid:#D4806A;
+  --sage:#4A6B52;--sage-bg:#EFF4EE;--sage-light:#7AAB84;
+  --border:#DDD0B3;--border2:#C9B88A;
+}
+@media(prefers-color-scheme:dark){:root{
+  --cream:#1E1710;--cream2:#261E12;--cream3:#312618;
+  --gold:#D4A55A;--gold-light:#E8C07A;--gold-pale:#3A2C14;
+  --ink:#F0E8D8;--ink2:#D4C4A8;--ink3:#A09070;
+  --coral:#E07858;--coral-bg:#2A1810;--coral-mid:#B06050;
+  --sage:#7AB888;--sage-bg:#0E1E12;--sage-light:#5A9868;
+  --border:#3A2E1E;--border2:#5A4828;
+}}
+.root{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:13px;line-height:1.6}
+.hero{background:var(--cream2);border-bottom:1px solid var(--border);padding:2.25rem 1.75rem 1.75rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral) 0%,var(--gold) 50%,var(--sage) 100%)}
+.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;font-weight:500}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;line-height:1.25;color:var(--ink);margin-bottom:.6rem;font-style:italic}
+.hero-sub{font-size:12px;color:var(--ink3);line-height:1.85;max-width:420px;margin:0 auto;font-weight:300}
+.body{padding:1.75rem}
+.sec{margin-bottom:2.25rem}
+.sec-hd{display:flex;align-items:center;gap:10px;margin-bottom:.4rem}
+.badge{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:var(--gold);flex-shrink:0;background:var(--gold-pale)}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;color:var(--ink)}
+.sec-desc{font-size:11.5px;color:var(--ink3);line-height:1.85;margin-bottom:1rem;padding-left:32px;font-weight:300}
+.divider{display:flex;align-items:center;gap:12px;margin:1.75rem 0}
+.divider-line{flex:1;height:1px;background:var(--border)}
+.divider-ornament{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);font-style:italic;opacity:.7}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:.9rem;padding-left:32px}
+.prog-bg{flex:1;height:3px;background:var(--cream3);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--gold);border-radius:2px;width:0%;transition:width .35s ease}
+.prog-lbl{font-size:10px;color:var(--ink3);min-width:48px;text-align:right;letter-spacing:.05em}
+.stage-grid{display:grid;gap:5px}
+.stage-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--cream);transition:all .15s}
+.stage-row:hover{background:var(--cream2);border-color:var(--border2)}
+.stage-row.on{border-color:var(--coral-mid);background:var(--coral-bg)}
+.chk-box{width:15px;height:15px;border:1px solid var(--border2);border-radius:3px;flex-shrink:0;margin-top:3px;display:flex;align-items:center;justify-content:center;background:var(--cream);transition:all .15s}
+.stage-row.on .chk-box{background:var(--coral-mid);border-color:var(--coral-mid)}
+.tick{display:none;width:9px;height:9px}
+.stage-row.on .tick{display:block}
+.s-n{font-size:9px;color:var(--ink3);width:12px;padding-top:3px;letter-spacing:.05em;flex-shrink:0}
+.s-name{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:500;line-height:1.35;margin-bottom:2px;color:var(--ink)}
+.s-sub{font-size:11px;color:var(--ink3);line-height:1.5;font-weight:300}
+.stage-row.on .s-name{color:var(--coral)}
+.spiral-msg{margin-top:.75rem;padding:12px 14px;border-radius:8px;border-left:3px solid var(--gold);background:var(--gold-pale);font-size:14.5px;color:var(--ink2);line-height:1.8;display:none;font-style:italic;font-family:'Cormorant Garamond',serif}
+.prompt-block{background:var(--cream2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:11.5px;line-height:1.95;color:var(--ink2);margin-bottom:.85rem;font-weight:300}
+.p-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px;display:block}
+.p-item{display:flex;gap:8px;margin-top:5px;padding-left:4px;align-items:flex-start}
+.p-item::before{content:'—';color:var(--gold);flex-shrink:0;font-size:11px;margin-top:1px}
+.gold-btn{font-family:'DM Sans',sans-serif;font-size:10.5px;padding:6px 16px;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--gold);cursor:pointer;letter-spacing:.07em;text-transform:uppercase;font-weight:500;transition:all .15s}
+.gold-btn:hover{background:var(--gold);color:var(--cream)}
+.gold-btn.ok{background:var(--sage-bg);border-color:var(--sage-light);color:var(--sage)}
+.sep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:.85rem}
+.sep-field label{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:500}
+.sep-field textarea{width:100%;height:80px;font-size:11px;resize:none;padding:8px 10px;border:1px solid var(--border);border-radius:7px;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65;font-weight:300;transition:border .15s}
+.sep-field textarea:focus{outline:none;border-color:var(--gold-light)}
+.sep-field textarea::placeholder{color:var(--ink3);font-style:italic}
+.send-row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.send-hint{font-size:10.5px;color:var(--ink3);font-style:italic;font-weight:300;max-width:260px;line-height:1.55}
+.copy-preview{display:none;margin-top:.85rem;background:var(--cream3);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:11px;color:var(--ink2);line-height:1.85;white-space:pre-wrap;font-family:'DM Sans',sans-serif;font-weight:300}
+.copy-preview.show{display:block}
+.preview-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px;display:block}
+.commit-row{display:flex;gap:8px;align-items:center;margin-bottom:.75rem}
+.commit-inp{flex:1;height:36px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:300;transition:border .15s}
+.commit-inp:focus{outline:none;border-color:var(--gold-light)}
+.commit-inp::placeholder{color:var(--ink3);font-style:italic}
+.commit-msg{font-size:14.5px;color:var(--ink2);line-height:1.85;display:none;padding:12px 14px;border-radius:8px;border-left:3px solid var(--sage-light);background:var(--sage-bg);font-family:'Cormorant Garamond',serif;font-style:italic;margin-top:.5rem}
+.w-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--cream);transition:all .15s;margin-bottom:5px}
+.w-opt:hover{background:var(--cream2);border-color:var(--border2)}
+.w-opt.sel{border-color:var(--gold-light);background:var(--gold-pale)}
+.w-dot{width:11px;height:11px;border-radius:50%;border:1px solid var(--border2);flex-shrink:0;margin-top:3px;transition:all .15s}
+.w-opt.sel .w-dot{background:var(--gold);border-color:var(--gold)}
+.w-txt{font-size:11.5px;color:var(--ink2);line-height:1.6;font-weight:300}
+.w-resp{margin-top:.75rem;padding:12px 14px;border-radius:8px;border-left:3px solid var(--coral-mid);background:var(--coral-bg);font-size:14.5px;color:var(--ink2);line-height:1.85;display:none;font-family:'Cormorant Garamond',serif;font-style:italic}
+.journal-grid{display:grid;gap:6px}
+.j-row{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--cream)}
+.j-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;transition:background .15s}
+.j-hd:hover{background:var(--cream2)}
+.j-num{font-family:'Cormorant Garamond',serif;font-size:12px;font-style:italic;color:var(--gold);width:18px;flex-shrink:0}
+.j-q{font-family:'Cormorant Garamond',serif;font-size:14.5px;font-style:italic;color:var(--ink2);line-height:1.45;flex:1;font-weight:400}
+.j-arrow{font-size:10px;color:var(--ink3);transition:transform .2s;flex-shrink:0}
+.j-hd.open .j-arrow{transform:rotate(90deg)}
+.j-body{display:none;padding:0 12px 12px 40px;font-size:11px;color:var(--ink3);line-height:1.75;font-weight:300;border-top:1px solid var(--border)}
+.j-body.show{display:block;padding-top:10px}
+.closing{background:var(--cream2);border-top:1px solid var(--border);padding:2.5rem 1.75rem 2rem;text-align:center;position:relative}
+.closing::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral) 0%,var(--gold) 50%,var(--sage) 100%)}
+.c-deco{font-family:'Cormorant Garamond',serif;font-size:44px;color:var(--gold);line-height:1;margin-bottom:.2rem;opacity:.35}
+.c-quote{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;line-height:1.55;color:var(--ink);margin-bottom:.9rem;font-style:italic;max-width:380px;margin-left:auto;margin-right:auto}
+.c-rule{width:36px;height:1px;background:var(--gold);margin:0 auto .9rem;opacity:.5}
+.c-by{font-size:9px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+</style>
+
+<div class="root">
+  <div class="hero">
+    <p class="eyebrow">Article companion · @justmenad on Medium</p>
+    <h1 class="hero-title">It starts with relief.<br>That's exactly the problem.</h1>
+    <p class="hero-sub">Five tools to take what you just read off the screen and into your actual life — honest reflection, a real prompt, and one action you'll actually do.</p>
+  </div>
+
+  <div class="body">
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">1</div><h2 class="sec-title">Where are you in the spiral?</h2></div>
+      <p class="sec-desc">Check every stage you honestly recognise in yourself right now. This isn't a test — it's a map.</p>
+      <div class="prog-row"><div class="prog-bg"><div class="prog-fill" id="prog"></div></div><span class="prog-lbl" id="plbl">0 of 6</span></div>
+      <div class="stage-grid" id="sgrid"></div>
+      <div class="spiral-msg" id="smsg"></div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-ornament">❧</span><div class="divider-line"></div></div>
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">2</div><h2 class="sec-title">Break the agreement loop</h2></div>
+      <p class="sec-desc">Paste this at the top of any emotionally loaded AI conversation before you say anything else. The single most important shift you can make.</p>
+      <div class="prompt-block">
+        <span class="p-label">Prompt — copy and paste before any personal conversation</span>
+        <div style="margin-bottom:6px">From now on, do not simply affirm what I say. Your goal is to be an intellectual sparring partner, not a yes-machine. Every time I present an idea:</div>
+        <div class="p-item">Analyse my assumptions — what am I taking for granted that might not be true?</div>
+        <div class="p-item">Provide counterpoints — what would an intelligent sceptic say?</div>
+        <div class="p-item">Test my reasoning — does my logic hold up, or are there gaps?</div>
+        <div class="p-item">Offer alternative perspectives — how else might this be framed?</div>
+        <div class="p-item">Prioritise truth over agreement — if I'm wrong, tell me clearly and explain why.</div>
+        <div style="margin-top:10px;font-size:11px;color:var(--ink3);font-style:italic">If I'm slipping into confirmation bias, call it out. Honesty over comfort — always.</div>
+      </div>
+      <button class="gold-btn" id="copybtn" onclick="doCopy()">Copy prompt</button>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-ornament">❧</span><div class="divider-line"></div></div>
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">3</div><h2 class="sec-title">Separate facts from feelings</h2></div>
+      <p class="sec-desc">Before sending something personal to AI, break it into three parts first — then copy the structured version and paste it yourself. The more emotionally loaded your prompt, the more AI mirrors your frame back at you. This interrupts that.</p>
+      <div class="sep-grid">
+        <div class="sep-field"><label>What happened</label><textarea id="tf" placeholder="Just the facts — no interpretation yet"></textarea></div>
+        <div class="sep-field"><label>How I read it</label><textarea id="ti" placeholder="Your interpretation — what you think it meant"></textarea></div>
+        <div class="sep-field"><label>What I felt</label><textarea id="te" placeholder="Your emotional response — honestly"></textarea></div>
+      </div>
+      <div class="send-row">
+        <span class="send-hint">Formats your three parts into a structured prompt ready to paste into any AI chat.</span>
+        <button class="gold-btn" id="fmtbtn" onclick="doFormat()">Copy structured prompt</button>
+      </div>
+      <div class="copy-preview" id="preview">
+        <span class="preview-lbl">Ready to paste — copied to clipboard</span>
+        <span id="preview-text"></span>
+      </div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-ornament">❧</span><div class="divider-line"></div></div>
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">4</div><h2 class="sec-title">Close the loop with a real person</h2></div>
+      <p class="sec-desc">After any meaningful AI conversation about your inner world, bring one question to someone who actually knows you. Not to replace what you found — just to keep your compass calibrated against someone with real stakes.</p>
+      <div class="commit-row">
+        <input class="commit-inp" id="cinp" type="text" placeholder="Who is that person for you right now?" />
+        <button class="gold-btn" onclick="doCommit()">Commit</button>
+      </div>
+      <div class="commit-msg" id="cmsg"></div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-ornament">❧</span><div class="divider-line"></div></div>
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">5</div><h2 class="sec-title">Read the warning sign</h2></div>
+      <p class="sec-desc">Think about your last few AI conversations about yourself. What kind of feedback did you actually get?</p>
+      <div class="w-opt" onclick="doW(0)"><div class="w-dot" id="wd0"></div><span class="w-txt">Mostly positive — it validated me, agreed with me, or praised my thinking without real pushback</span></div>
+      <div class="w-opt" onclick="doW(1)"><div class="w-dot" id="wd1"></div><span class="w-txt">Mixed — it challenged me at least once, or said something that made me genuinely uncomfortable</span></div>
+      <div class="w-opt" onclick="doW(2)"><div class="w-dot" id="wd2"></div><span class="w-txt">I haven't used AI for emotional reflection — I'm starting from a clean slate</span></div>
+      <div class="w-resp" id="wresp"></div>
+    </div>
+
+    <div class="divider"><div class="divider-line"></div><span class="divider-ornament">❧</span><div class="divider-line"></div></div>
+
+    <div class="sec">
+      <div class="sec-hd"><div class="badge">6</div><h2 class="sec-title">Questions worth sitting with</h2></div>
+      <p class="sec-desc">Before you open the next tab — try the oldest technology first. Tap a question to unfold a follow-up thought.</p>
+      <div class="journal-grid" id="jgrid"></div>
+    </div>
+
+  </div>
+
+  <div class="closing">
+    <div class="c-deco">"</div>
+    <p class="c-quote">The posture you bring to AI determines almost everything about what you get from it.</p>
+    <div class="c-rule"></div>
+    <p class="c-by">— Nadia · @justmenad</p>
+  </div>
+</div>
+
+<script>
+const stages=[
+  ["Escapism over healing","You open a tab instead of sitting with the feeling — and it feels like the same thing."],
+  ["Distorted thinking gets a co-signer","Your warped frame comes back dressed in confident, fluent language."],
+  ["Isolation disguised as independence","Frictionless slowly became the only emotional mode you were comfortable in."],
+  ["AI praise rewrote your baseline","Real feedback started feeling disproportionately harsh by comparison."],
+  ["Truth replaced by confirmation","You stopped asking what's real. You started asking for a stamp."],
+  ["Critical thinking went quiet","The reasoning muscle forgot how to carry its own weight."]
+];
+const checked=new Array(6).fill(false);
+const g=document.getElementById('sgrid');
+stages.forEach(([nm,sb],i)=>{
+  const r=document.createElement('div');
+  r.className='stage-row';
+  r.innerHTML=`<div class="chk-box"><svg class="tick" viewBox="0 0 9 9"><polyline points="1,4.5 3.5,7 8,1.5" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="s-n">${i+1}</span><div><div class="s-name">${nm}</div><div class="s-sub">${sb}</div></div>`;
+  r.onclick=()=>{
+    checked[i]=!checked[i];
+    r.classList.toggle('on',checked[i]);
+    const n=checked.filter(Boolean).length;
+    document.getElementById('prog').style.width=(n/6*100)+'%';
+    document.getElementById('plbl').textContent=n+' of 6';
+    const m=document.getElementById('smsg');
+    if(n===0){m.style.display='none';return;}
+    m.style.display='block';
+    if(n<=2) m.textContent="You're in the early stages. Awareness is everything here — the fact that you can name it means you can interrupt it before it calcifies.";
+    else if(n<=4) m.textContent="You're mid-spiral. This isn't a verdict, it's a map. Now you know exactly which parts of your thinking to watch most carefully going forward.";
+    else m.textContent="You've been deep in this. That takes real honesty to admit. The tools below aren't optional extras for you — they're the whole point of this page.";
+  };
+  g.appendChild(r);
+});
+
+function doCopy(){
+  const raw=`From now on, do not simply affirm what I say. Your goal is to be an intellectual sparring partner, not a yes-machine. Every time I present an idea, do the following:
+• Analyse my assumptions — what am I taking for granted that might not be true?
+• Provide counterpoints — what would an intelligent, well-informed sceptic say?
+• Test my reasoning — does my logic hold up, or are there gaps I haven't considered?
+• Offer alternative perspectives — how else might this be framed or challenged?
+• Prioritise truth over agreement — if I'm wrong or my logic is weak, tell me clearly and explain why.
+
+If I start slipping into confirmation bias or unchecked assumptions, call it out directly. Honesty over comfort — always.`;
+  navigator.clipboard.writeText(raw).then(()=>{
+    const b=document.getElementById('copybtn');
+    b.textContent='Copied ✓';b.classList.add('ok');
+    setTimeout(()=>{b.textContent='Copy prompt';b.classList.remove('ok');},2500);
+  });
+}
+
+function doFormat(){
+  const f=document.getElementById('tf').value.trim();
+  const i=document.getElementById('ti').value.trim();
+  const e=document.getElementById('te').value.trim();
+  if(!f&&!i&&!e)return;
+  const parts=[];
+  if(f) parts.push("Here's what happened — just the facts:\n"+f);
+  if(i) parts.push("Here's how I interpreted it:\n"+i);
+  if(e) parts.push("Here's what I felt:\n"+e);
+  parts.push("What might I be getting wrong about any of these? Be honest with me, not just kind.");
+  const result=parts.join('\n\n');
+  navigator.clipboard.writeText(result).then(()=>{
+    const b=document.getElementById('fmtbtn');
+    b.textContent='Copied ✓';b.classList.add('ok');
+    setTimeout(()=>{b.textContent='Copy structured prompt';b.classList.remove('ok');},2500);
+    document.getElementById('preview-text').textContent=result;
+    document.getElementById('preview').classList.add('show');
+  });
+}
+
+function doCommit(){
+  const n=document.getElementById('cinp').value.trim();
+  if(!n)return;
+  const m=document.getElementById('cmsg');
+  m.style.display='block';
+  m.textContent=`Good. After your next meaningful AI conversation, bring one honest question to ${n}. Not to replace what you found — just to keep your compass calibrated against someone who has real stakes in your story.`;
+}
+
+function doW(i){
+  [0,1,2].forEach(j=>{
+    document.getElementById('wd'+j).closest('.w-opt').classList.remove('sel');
+    document.getElementById('wd'+j).style.background='';
+    document.getElementById('wd'+j).style.borderColor='';
+  });
+  const opt=document.getElementById('wd'+i).closest('.w-opt');
+  opt.classList.add('sel');
+  const r=document.getElementById('wresp');
+  r.style.display='block';
+  const rs=[
+    "That's the warning sign the article describes. An AI that only confirms is not a thinking partner — it's a mirror angled to flatter. Before your next session, use the prompt from Tool 2 to break that loop deliberately.",
+    "That's a genuinely good sign. Discomfort in a conversation usually means something real is happening. Keep asking the hard questions — and notice if you're tempted to rephrase until you get the answer you wanted.",
+    "Then you're starting from the best possible position — before any pattern has a chance to form. The tools above are yours to use intentionally, from the very first conversation."
+  ];
+  r.textContent=rs[i];
+}
+
+const journals=[
+  ["When was the last time I sat with a difficult feeling instead of typing it somewhere?","What did that feeling actually need from you — processing, expression, or just time? And what did you give it instead?"],
+  ["What belief about myself has an AI confirmed recently — and how do I actually know if it's true?","Who in your real life would tell you if that belief was off? Have you asked them? What are you afraid their answer might be?"],
+  ["Is there someone I've stopped reaching out to because AI is just easier?","What is it about that relationship's friction that feels hard? Is the friction the problem — or the thing keeping you tethered to reality?"],
+  ["What's the last piece of feedback I dismissed — and what if I was the one who was wrong?","Walk back through it. What was the person actually saying? What would it mean if they were right?"],
+  ["When I opened an AI chat recently, what was I actually hoping it would say?","Was that hope about understanding — or about confirmation? There's a meaningful difference, and being honest about it is half the work."],
+  ["What would it mean to stay the one holding the pen in my own story?","Where have you outsourced authorship recently — to AI, or to anyone else? What would it look like to take it back?"]
+];
+const jg=document.getElementById('jgrid');
+journals.forEach(([q,follow],i)=>{
+  const row=document.createElement('div');
+  row.className='j-row';
+  row.innerHTML=`<div class="j-hd" onclick="toggleJ(this)"><span class="j-num">${['i','ii','iii','iv','v','vi'][i]}</span><span class="j-q">${q}</span><span class="j-arrow">›</span></div><div class="j-body">${follow}</div>`;
+  jg.appendChild(row);
+});
+
+function toggleJ(hd){
+  const body=hd.nextElementSibling;
+  const open=hd.classList.toggle('open');
+  body.classList.toggle('show',open);
+}
+</script>
